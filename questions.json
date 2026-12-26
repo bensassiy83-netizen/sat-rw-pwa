@@ -1,0 +1,82 @@
+[
+  {
+    "id": "DSAT-RW-001",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "Easy",
+    "passage": "While many nineteenth-century botanists dismissed mosses as insignificant ground cover, ecologist Robin Wall Kimmerer has demonstrated that these tiny plants play a ______ role in forest ecosystems: they retain moisture, prevent soil erosion, and shelter countless microorganisms.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "vital",
+      "B": "temporary",
+      "C": "decorative",
+      "D": "predictable"
+    },
+    "correct_answer": "A",
+    "rationale": "Choice A is the best answer because it most logically completes the text's description of mosses. The colon introduces specific ways mosses sustain forest ecosystems ('retain moisture, prevent soil erosion, and shelter countless microorganisms'), contrasting with the earlier view that they were 'insignificant.' Therefore, 'vital' (essential, crucial) accurately captures their role. Choices B ('temporary'), C ('decorative'), and D ('predictable') do not capture the idea of essential ecological importance established by the contrast."
+  },
+  {
+    "id": "DSAT-RW-002",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "Medium",
+    "passage": "During the 1920s, jazz musicians in Chicago frequently experimented with unexpected key changes and syncopated rhythms. Though some conservative critics initially condemned these innovations as chaotic, younger audiences embraced the music's ______ energy, packing dance halls across the city every weekend.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "subdued",
+      "B": "exuberant",
+      "C": "derivative",
+      "D": "reluctant"
+    },
+    "correct_answer": "B",
+    "rationale": "Choice B is the best answer because 'exuberant' means lively, enthusiastic, and filled with energy—which logically aligns with 'younger audiences embraced' and 'packing dance halls across the city every weekend,' while contrasting with critics dismissing the music as 'chaotic.' Choice A ('subdued') and Choice D ('reluctant') contradict the lively dance-hall imagery. Choice C ('derivative,' meaning unoriginal) conflicts with the passage's description of 'innovations' and experimentation."
+  },
+  {
+    "id": "DSAT-RW-003",
+    "domain": "Craft and Structure",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "Medium",
+    "passage": "In a 2021 study of urban heat islands, researchers measured surface temperatures across thirty-two neighborhoods in Phoenix, Arizona. They found that areas with dense tree canopies were consistently up to 7°F cooler at midday than comparable neighborhoods lacking shade. Notably, however, the researchers also observed that watering non-native turf grass accounted for nearly half of the municipal water budget in the cooler districts—a finding that complicates straightforward calls to expand urban greenery without considering native desert landscaping.",
+    "question": "Which choice best describes the overall structure of the text?",
+    "options": {
+      "A": "It outlines a common misconception about urban parks, then presents historical data that disprove it.",
+      "B": "It summarizes the cooling benefits found in a study, then introduces a practical trade-off that tempers those findings.",
+      "C": "It proposes a new municipal policy for Phoenix, then predicts how residents will respond to it.",
+      "D": "It contrasts two rival theories of climate adaptation, then endorses the one supported by stronger evidence."
+    },
+    "correct_answer": "B",
+    "rationale": "Choice B is the best answer. The first two sentences present the positive finding from the 2021 study (tree canopies lower midday surface temperatures by up to 7°F). The final sentence begins with 'Notably, however,' and introduces a resource trade-off—high water consumption from non-native turf grass—that 'complicates straightforward calls to expand urban greenery.' Choice A is incorrect because no misconception or historical data are discussed. Choice C is wrong because no specific policy is proposed or predicted. Choice D is wrong because no rival theories are contrasted."
+  },
+  {
+    "id": "DSAT-RW-004",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "Hard",
+    "passage": "Historians once portrayed the medieval Silk Road as a single, continuous highway overseen by powerful empires. Recent archaeological evidence, however, reveals a far more ______ network: goods rarely traveled the entire route in one journey, instead passing through dozens of localized merchant communities that operated independently of imperial capitals.",
+    "question": "Which choice completes the text with the most logical and precise word or phrase?",
+    "options": {
+      "A": "decentralized",
+      "B": "homogeneous",
+      "C": "precarious",
+      "D": "ceremonial"
+    },
+    "correct_answer": "A",
+    "rationale": "Choice A is the best answer. The text contrasts the older view of 'a single, continuous highway overseen by powerful empires' with newer evidence showing goods passed through 'dozens of localized merchant communities that operated independently of imperial capitals.' 'Decentralized' (dispersed across local hubs rather than controlled by a single center) captures that exact contrast. Choice B ('homogeneous,' uniform) implies sameness rather than dispersed independence. Choice C ('precarious,' unstable) and Choice D ('ceremonial,' formal/ritualistic) are not supported by the evidence described after the colon."
+  },
+  {
+    "id": "DSAT-RW-005",
+    "domain": "Craft and Structure",
+    "skill": "Cross-Text Connections",
+    "difficulty": "Hard",
+    "passage": "Text 1\nLiterary scholar Elena Marquez argues that early detective fiction offered nineteenth-century readers a comforting illusion of order. In an era marked by rapid industrialization and growing urban anonymity, characters like Sherlock Holmes reassured the public that even the most baffling crimes could be solved through calm observation and deductive reasoning.\n\nText 2\nCultural historian David Osei contends that while classic detective stories often ended with the culprit caught, they also reflected deep anxieties about modern institutions. According to Osei, the frequent portrayal of official police forces as slow or incompetent suggests readers were less comforted by social order than skeptical of the authorities charged with maintaining it.",
+    "question": "Based on the texts, how would Osei (Text 2) most likely respond to Marquez's claim (Text 1) that early detective fiction offered readers 'a comforting illusion of order'?",
+    "options": {
+      "A": "By agreeing that urban anonymity was solved primarily through advances in forensic science during the period.",
+      "B": "By acknowledging that mysteries typically reached neat resolutions, while arguing that the stories simultaneously voiced doubt about official institutions.",
+      "C": "By rejecting the idea that detective fiction gained popularity during an era of rapid industrialization.",
+      "D": "By suggesting that nineteenth-century readers viewed fictional detectives as more incompetent than the official police."
+    },
+    "correct_answer": "B",
+    "rationale": "Choice B is the best answer. In Text 2, Osei begins by conceding part of Marquez's premise ('while classic detective stories often ended with the culprit caught'), which aligns with neat resolutions. However, Osei pivots to argue that portraying official police as 'slow or incompetent' reveals reader skepticism toward institutional authority rather than pure comfort in social order. Choice A introduces forensic science, which neither text mentions. Choice C contradicts the context of both texts. Choice D reverses Osei's point—it is the official police, not the fictional detectives, who are depicted as incompetent."
+  }
+]

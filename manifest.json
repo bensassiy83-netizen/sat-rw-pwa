@@ -1,0 +1,26 @@
+{
+  "name": "SAT R&W Practice — Bluebook Trainer",
+  "short_name": "SAT R&W",
+  "description": "Mobile-first Digital SAT Reading & Writing practice app with color-coded passage highlighting, option eliminator, timer, mistake tracking, and offline support.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f7f9",
+  "theme_color": "#1e3a8a",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "productivity"]
+}

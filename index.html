@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Mobile-first Digital SAT Reading and Writing practice PWA inspired by Bluebook, featuring color-coded passage highlighting, option eliminator, timer, mistake review, and offline support." />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="SAT R&amp;W" />
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <title>SAT R&amp;W Practice — Bluebook Trainer</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bluebook-style Header -->
+    <header class="topbar" role="banner">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1 class="brand-title">Reading &amp; Writing</h1>
+            <span class="brand-subtitle" id="session-subtitle">Practice Bank</span>
+          </div>
+        </div>
+
+        <div class="topbar-center">
+          <button type="button" class="timer-pill" id="timer-btn" title="Tap to pause/resume timer">
+            <svg class="timer-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="13" r="8"/>
+              <path d="M12 9v4l2 2"/>
+              <path d="M5 3 2 6"/>
+              <path d="m22 6-3-3"/>
+              <path d="M10 2h4"/>
+            </svg>
+            <span id="timer-display" class="timer-value">00:00</span>
+          </button>
+          <button type="button" class="icon-btn icon-btn-subtle" id="timer-hide-btn" aria-label="Hide timer" title="Hide/show timer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="icon-btn" id="open-navigator-btn" aria-label="Question navigator" title="Jump to question">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+              <rect x="14" y="14" width="7" height="7" rx="1"/>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="open-settings-btn" aria-label="Open settings" title="Settings & Import JSON">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="bluebook-rule" aria-hidden="true"></div>
+    </header>
+
+    <!-- Main View Container -->
+    <main class="main-content" id="main-content">
+      <!-- ==================== PRACTICE VIEW ==================== -->
+      <section class="view active" id="view-practice" aria-label="Practice question">
+        <!-- Review Mode Banner (shown when reviewing mistakes) -->
+        <div class="mode-banner hidden" id="review-banner">
+          <div class="mode-banner-info">
+            <span class="mode-banner-dot"></span>
+            <span id="review-banner-text">Reviewing Mistakes</span>
+          </div>
+          <button type="button" class="text-btn" id="exit-review-btn">Exit Review</button>
+        </div>
+
+        <!-- Question Filter Strip -->
+        <div class="filter-strip" id="filter-strip" aria-label="Filter questions">
+          <div class="filter-chips" id="skill-filter-chips"></div>
+          <select class="difficulty-select" id="difficulty-filter" aria-label="Filter by difficulty">
+            <option value="All">All Levels</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state hidden" id="practice-empty">
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+          </div>
+          <h2 id="empty-title">No matching questions</h2>
+          <p id="empty-desc">Try changing your skill or difficulty filter, or import a question bank in Settings.</p>
+          <button type="button" class="btn btn-primary" id="empty-reset-btn">Reset Filters</button>
+        </div>
+
+        <!-- Split Pane Container (stacked on mobile, side-by-side on desktop) -->
+        <div class="practice-split" id="practice-split">
+          <!-- LEFT PANE: Passage & Diagnostic Highlighter -->
+          <article class="pane pane-passage" aria-label="Reading passage">
+            <div class="pane-header">
+              <div class="q-meta">
+                <span class="q-number-badge" id="q-number-badge">1</span>
+                <span class="meta-domain" id="q-skill">Words in Context</span>
+                <span class="diff-badge" id="q-difficulty">Easy</span>
+              </div>
+              <div class="pane-meta-right">
+                <span class="q-id-label" id="q-id-label">DSAT-RW-001</span>
+              </div>
+            </div>
+
+            <!-- 5-Color Diagnostic Highlighter Toolbar -->
+            <div class="highlighter-bar" role="toolbar" aria-label="Passage highlighter tools">
+              <div class="swatch-group" role="radiogroup" aria-label="Highlight color">
+                <button type="button" class="swatch swatch-yellow active" data-color="yellow" aria-label="Yellow: Main Idea" title="Yellow — Main Idea / Claim"></button>
+                <button type="button" class="swatch swatch-green" data-color="green" aria-label="Green: Evidence" title="Green — Evidence / Support"></button>
+                <button type="button" class="swatch swatch-blue" data-color="blue" aria-label="Blue: Contrast" title="Blue — Contrast / Transition"></button>
+                <button type="button" class="swatch swatch-purple" data-color="purple" aria-label="Purple: Tone or Shift" title="Purple — Tone / Rhetorical Shift"></button>
+                <button type="button" class="swatch swatch-pink" data-color="pink" aria-label="Pink: Key Clue" title="Pink — Key Term / Context Clue"></button>
+                <button type="button" class="tool-btn" data-color="eraser" id="eraser-tool-btn" aria-label="Eraser tool" title="Eraser — Tap highlight to remove">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/>
+                    <path d="M22 21H7"/>
+                    <path d="m5 11 9 9"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="tool-divider" aria-hidden="true"></div>
+
+              <div class="hl-actions">
+                <button type="button" class="scope-toggle" id="hl-scope-btn" title="Switch between tapping words or whole sentences">
+                  <span id="hl-scope-label">Word</span>
+                </button>
+                <button type="button" class="tool-btn tool-btn-note" id="toggle-note-btn" aria-label="Question note" title="Add or view diagnostic note">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 20h9"/>
+                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                  </svg>
+                </button>
+                <button type="button" class="tool-btn" id="clear-hl-btn" aria-label="Clear highlights" title="Clear highlights for this question">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 6h18"/>
+                    <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+                    <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="hl-legend" id="hl-legend" aria-live="polite">
+              <span class="hl-legend-dot yellow"></span>
+              <span id="hl-legend-text">Yellow · Main Idea / Claim — Tap words to highlight</span>
+            </div>
+
+            <!-- Interactive Passage Body -->
+            <div class="passage-body size-md" id="passage-body" aria-label="Passage text"></div>
+
+            <!-- Collapsible Note Editor -->
+            <div class="note-drawer hidden" id="note-drawer">
+              <div class="note-drawer-header">
+                <label for="question-note-input" class="note-label">Diagnostic Note</label>
+                <span class="note-saved-hint" id="note-saved-hint">Saved locally</span>
+              </div>
+              <textarea id="question-note-input" rows="2" placeholder="Write a quick clue, transition, or trap you noticed..."></textarea>
+            </div>
+          </article>
+
+          <!-- Desktop Hairline Divider -->
+          <div class="split-divider" aria-hidden="true"></div>
+
+          <!-- RIGHT PANE: Question, Options, Eliminator & Rationale -->
+          <section class="pane pane-question" aria-label="Question and answer choices">
+            <div class="question-prompt-wrap">
+              <p class="question-prompt" id="question-prompt"></p>
+            </div>
+
+            <div class="options-list" id="options-list" role="radiogroup" aria-label="Answer choices"></div>
+
+            <!-- Inline Action Controls -->
+            <div class="action-bar" id="action-bar">
+              <button type="button" class="btn btn-ghost" id="prev-btn" aria-label="Previous question">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6"/>
+                </svg>
+                <span>Back</span>
+              </button>
+
+              <button type="button" class="btn btn-primary" id="check-btn">Check Answer</button>
+
+              <button type="button" class="btn btn-ghost" id="next-btn" aria-label="Next question">
+                <span>Next</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Rationale / Feedback Panel -->
+            <div class="rationale-card hidden" id="rationale-card" aria-live="polite">
+              <div class="rationale-header">
+                <div class="rationale-status" id="rationale-status"></div>
+                <button type="button" class="text-btn" id="retry-question-btn">Try Again</button>
+              </div>
+              <p class="rationale-body" id="rationale-body"></p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ==================== MISTAKES REVIEW VIEW ==================== -->
+      <section class="view" id="view-mistakes" aria-label="Review mistakes">
+        <div class="view-container">
+          <div class="view-header">
+            <div>
+              <h2 class="view-title">Review Mistakes</h2>
+              <p class="view-desc">Questions you missed are saved automatically until you master them.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="practice-mistakes-btn">Practice All</button>
+          </div>
+
+          <div class="mistakes-list" id="mistakes-list"></div>
+
+          <div class="empty-state hidden" id="mistakes-empty">
+            <div class="empty-icon empty-icon-success" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+            </div>
+            <h2>No mistakes saved yet</h2>
+            <p>Wrong answers automatically land here so you can drill weak spots fast.</p>
+            <button type="button" class="btn btn-primary" id="go-practice-btn">Start Practicing</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PROGRESS / STATS VIEW ==================== -->
+      <section class="view" id="view-stats" aria-label="Progress and statistics">
+        <div class="view-container">
+          <div class="view-header">
+            <div>
+              <h2 class="view-title">Progress &amp; Insights</h2>
+              <p class="view-desc">Your local performance breakdown by skill and difficulty.</p>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Accuracy</span>
+              <span class="kpi-value" id="stat-accuracy">—</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Answered</span>
+              <span class="kpi-value" id="stat-answered">0 / 5</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Mistakes</span>
+              <span class="kpi-value" id="stat-mistakes">0</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Best Streak</span>
+              <span class="kpi-value" id="stat-streak">0</span>
+            </div>
+          </div>
+
+          <div class="stats-panel">
+            <h3 class="panel-title">By Skill</h3>
+            <div class="breakdown-list" id="skill-breakdown"></div>
+          </div>
+
+          <div class="stats-panel">
+            <h3 class="panel-title">By Difficulty</h3>
+            <div class="breakdown-list" id="difficulty-breakdown"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (Mobile-first thumb zone) -->
+    <nav class="bottom-nav" aria-label="Primary navigation">
+      <button type="button" class="nav-tab active" data-view="practice" id="tab-practice">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+        </svg>
+        <span>Practice</span>
+      </button>
+
+      <button type="button" class="nav-tab" data-view="mistakes" id="tab-mistakes">
+        <div class="nav-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 9v4"/>
+            <path d="M12 17h.01"/>
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/>
+          </svg>
+          <span class="nav-badge hidden" id="mistakes-badge">0</span>
+        </div>
+        <span>Mistakes</span>
+      </button>
+
+      <button type="button" class="nav-tab" data-view="stats" id="tab-stats">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 3v18h18"/>
+          <path d="m19 9-5 5-4-4-3 3"/>
+        </svg>
+        <span>Progress</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== QUESTION NAVIGATOR SHEET ==================== -->
+  <div class="modal-overlay hidden" id="navigator-modal" role="dialog" aria-modal="true" aria-labelledby="navigator-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="navigator-title">Question Navigator</h2>
+        <button type="button" class="icon-btn" id="close-navigator-btn" aria-label="Close navigator">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="navigator-legend">
+        <span><i class="dot dot-current"></i>Current</span>
+        <span><i class="dot dot-correct"></i>Correct</span>
+        <span><i class="dot dot-wrong"></i>Incorrect</span>
+        <span><i class="dot dot-idle"></i>Unanswered</span>
+      </div>
+      <div class="navigator-grid" id="navigator-grid"></div>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS & JSON IMPORTER SHEET ==================== -->
+  <div class="modal-overlay hidden" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-sheet modal-sheet-lg">
+      <div class="modal-header">
+        <h2 id="settings-title">Settings &amp; Question Bank</h2>
+        <button type="button" class="icon-btn" id="close-settings-btn" aria-label="Close settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="settings-body">
+        <!-- Question Bank Importer -->
+        <section class="settings-section">
+          <div class="settings-section-head">
+            <h3>Import Questions (JSON)</h3>
+            <span class="bank-count-pill" id="bank-count-pill">5 questions loaded</span>
+          </div>
+          <p class="settings-hint">Upload a <code>.json</code> file or paste JSON exported from your SAT Suite Question Bank. Supports both standard arrays and wrapped objects.</p>
+
+          <div class="import-mode-row">
+            <label class="radio-pill">
+              <input type="radio" name="import-mode" value="merge" checked />
+              <span>Add / Merge</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="import-mode" value="replace" />
+              <span>Replace Bank</span>
+            </label>
+          </div>
+
+          <div class="file-upload-row">
+            <label class="btn btn-secondary file-btn" for="json-file-input">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <span>Upload JSON File</span>
+            </label>
+            <input type="file" id="json-file-input" accept=".json,application/json" hidden />
+
+            <button type="button" class="btn btn-ghost" id="export-json-btn">Export Bank</button>
+          </div>
+
+          <details class="paste-json-details">
+            <summary>Or paste JSON directly</summary>
+            <textarea id="json-paste-input" rows="5" placeholder='[{"id": "Q1", "domain": "Craft and Structure", "skill": "Words in Context", "difficulty": "Medium", "passage": "...", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_answer": "A", "rationale": "..."}]'></textarea>
+            <button type="button" class="btn btn-primary btn-sm" id="import-paste-btn">Import Pasted JSON</button>
+          </details>
+
+          <div class="import-feedback hidden" id="import-feedback" role="status"></div>
+        </section>
+
+        <!-- Timer Settings -->
+        <section class="settings-section">
+          <h3>Timer</h3>
+          <div class="setting-row">
+            <label for="timer-mode-select">Timer Mode</label>
+            <select id="timer-mode-select" class="select-control">
+              <option value="stopwatch">Stopwatch (per question)</option>
+              <option value="session_stopwatch">Stopwatch (per session)</option>
+              <option value="question_countdown">Countdown (1:11 / question)</option>
+              <option value="session_countdown">Countdown (32:00 / module)</option>
+              <option value="off">Off</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- Reading Preferences -->
+        <section class="settings-section">
+          <h3>Reading Preferences</h3>
+          <div class="setting-row">
+            <label for="text-size-select">Passage Font Size</label>
+            <select id="text-size-select" class="select-control">
+              <option value="sm">Compact</option>
+              <option value="md" selected>Comfortable</option>
+              <option value="lg">Large</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <label for="default-hl-scope-select">Highlight Tap Mode</label>
+            <select id="default-hl-scope-select" class="select-control">
+              <option value="word">Word by Word</option>
+              <option value="sentence">Whole Sentence</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- Install / Data Actions -->
+        <section class="settings-section">
+          <h3>Data &amp; Maintenance</h3>
+          <div class="maintenance-actions">
+            <button type="button" class="btn btn-secondary" id="restore-default-btn">Restore Default 5 Questions</button>
+            <button type="button" class="btn btn-danger-outline" id="reset-progress-btn">Reset Progress &amp; Highlights</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
