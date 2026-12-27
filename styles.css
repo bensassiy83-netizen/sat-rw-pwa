@@ -1652,6 +1652,16 @@ button, select, input, textarea {
     display: block;
   }
 
+  .filter-strip {
+    align-items: flex-start;
+    padding: 12px 18px 4px;
+  }
+
+  .filter-chips {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
   .modal-overlay {
     align-items: center;
     padding: 20px;

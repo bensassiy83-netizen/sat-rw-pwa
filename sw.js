@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sat-rw-pwa-v2';
+const CACHE_NAME = 'sat-rw-pwa-v3';
 const APP_SHELL = [
   './',
   './index.html',
