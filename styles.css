@@ -1566,8 +1566,92 @@ button, select, input, textarea {
   to { transform: translateY(0); opacity: 1; }
 }
 
+.kbd-hint {
+  display: none;
+  margin: 14px 0 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.kbd-hint kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-canvas);
+  color: var(--text-secondary);
+}
+
+.navigator-toolbar {
+  padding: 10px 18px 4px;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-jump-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.nav-jump-input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-canvas);
+  font-size: 0.84rem;
+  outline: none;
+}
+
+.nav-jump-input:focus {
+  border-color: var(--brand-blue);
+  background: var(--bg-surface);
+}
+
+.nav-pages {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 6px;
+}
+
+.nav-pages::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-page-btn {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-page-btn.active {
+  background: var(--brand-navy);
+  border-color: var(--brand-navy);
+  color: #ffffff;
+}
+
 /* ==================== Desktop / Tablet Split View (Bluebook) ==================== */
 @media (min-width: 900px) {
+  .kbd-hint {
+    display: block;
+  }
+
   .modal-overlay {
     align-items: center;
     padding: 20px;

@@ -142,6 +142,9 @@
 
     navModal: $('navigator-modal'),
     closeNavBtn: $('close-navigator-btn'),
+    navJumpInput: $('nav-jump-input'),
+    navJumpBtn: $('nav-jump-btn'),
+    navPages: $('nav-pages'),
     navGrid: $('navigator-grid'),
 
     settingsModal: $('settings-modal'),
@@ -1005,13 +1008,43 @@
   }
 
   // ==================== Question Navigator Sheet ====================
-  function openNavigator() {
+  const NAV_PAGE_SIZE = 100;
+  let navPage = 0;
+
+  function renderNavigatorPage(page) {
+    const total = state.filteredQuestions.length;
+    const totalPages = Math.max(1, Math.ceil(total / NAV_PAGE_SIZE));
+    navPage = Math.max(0, Math.min(page, totalPages - 1));
+
+    // Page selector pills
+    els.navPages.innerHTML = '';
+    if (totalPages > 1) {
+      for (let p = 0; p < totalPages; p++) {
+        const startNum = p * NAV_PAGE_SIZE + 1;
+        const endNum = Math.min(total, (p + 1) * NAV_PAGE_SIZE);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'nav-page-btn' + (p === navPage ? ' active' : '');
+        btn.textContent = `${startNum}–${endNum}`;
+        btn.addEventListener('click', () => renderNavigatorPage(p));
+        els.navPages.appendChild(btn);
+      }
+      els.navPages.classList.remove('hidden');
+    } else {
+      els.navPages.classList.add('hidden');
+    }
+
+    // Render grid slice
     els.navGrid.innerHTML = '';
-    state.filteredQuestions.forEach((q, idx) => {
+    const startIdx = navPage * NAV_PAGE_SIZE;
+    const endIdx = Math.min(total, startIdx + NAV_PAGE_SIZE);
+    for (let idx = startIdx; idx < endIdx; idx++) {
+      const q = state.filteredQuestions[idx];
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'nav-q-btn';
       btn.textContent = String(idx + 1);
+      btn.title = `${q.id} · ${q.skill} (${q.difficulty})`;
 
       const p = state.progress[q.id];
       if (idx === state.currentIndex) {
@@ -1026,8 +1059,39 @@
         goToQuestion(idx);
       });
       els.navGrid.appendChild(btn);
-    });
+    }
+  }
+
+  function handleNavigatorJump() {
+    const query = (els.navJumpInput.value || '').trim();
+    if (!query) return;
+
+    let targetIdx = -1;
+    if (/^\d+$/.test(query)) {
+      const num = parseInt(query, 10);
+      if (num >= 1 && num <= state.filteredQuestions.length) {
+        targetIdx = num - 1;
+      }
+    } else {
+      const lower = query.toLowerCase();
+      targetIdx = state.filteredQuestions.findIndex((q) => q.id.toLowerCase().includes(lower));
+    }
+
+    if (targetIdx >= 0) {
+      els.navJumpInput.value = '';
+      closeNavigator();
+      if (state.activeView !== 'practice') switchView('practice');
+      goToQuestion(targetIdx);
+    } else {
+      showToast(`No question matching "${query}"`);
+    }
+  }
+
+  function openNavigator() {
+    navPage = Math.floor(state.currentIndex / NAV_PAGE_SIZE);
+    renderNavigatorPage(navPage);
     els.navModal.classList.remove('hidden');
+    setTimeout(() => els.navJumpInput.focus(), 80);
   }
 
   function closeNavigator() {
@@ -1335,6 +1399,70 @@
       applyFiltersAndRender();
       closeSettings();
       showToast('Progress & highlights reset');
+    });
+
+    // Navigator Jump controls
+    els.navJumpBtn.addEventListener('click', handleNavigatorJump);
+    els.navJumpInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handleNavigatorJump();
+      }
+    });
+
+    // Laptop / Desktop Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      const tag = (document.activeElement?.tagName || '').toLowerCase();
+      const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select';
+
+      if (e.key === 'Escape') {
+        if (!els.navModal.classList.contains('hidden')) closeNavigator();
+        if (!els.settingsModal.classList.contains('hidden')) closeSettings();
+        return;
+      }
+
+      if (isTyping) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      const modalOpen = !els.navModal.classList.contains('hidden') || !els.settingsModal.classList.contains('hidden');
+      if (e.key.toLowerCase() === 'g' && !modalOpen) {
+        e.preventDefault();
+        openNavigator();
+        return;
+      }
+
+      if (modalOpen || state.activeView !== 'practice') return;
+      const q = getCurrentQuestion();
+      if (!q) return;
+
+      const key = e.key.toUpperCase();
+      const numMap = { '1': 'A', '2': 'B', '3': 'C', '4': 'D' };
+      const letter = ['A', 'B', 'C', 'D'].includes(key) ? key : numMap[key];
+
+      if (letter && q.options[letter] !== undefined) {
+        e.preventDefault();
+        if (e.shiftKey) {
+          toggleEliminate(q.id, letter);
+        } else {
+          selectOption(q.id, letter);
+        }
+        return;
+      }
+
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        if (state.currentIndex < state.filteredQuestions.length - 1) {
+          goToQuestion(state.currentIndex + 1);
+        }
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        if (state.currentIndex > 0) {
+          goToQuestion(state.currentIndex - 1);
+        }
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handleCheckOrNext();
+      }
     });
   }
 
